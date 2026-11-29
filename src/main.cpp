@@ -152,13 +152,13 @@ void opcontrol() {
 		}
 		if (controller2.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
 			clamp.set_value(false);
-			firstTime = true;
+			ticks = 0;
 		}
 		else if (controller2.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
 			if (clampDistance.get() <= distanceToClampPin) {
 					clamp.set_value(true);
 			}
-			firstTime = true;
+			ticks = 0;
 		}
 		
 		if (controller2.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
