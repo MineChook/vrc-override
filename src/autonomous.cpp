@@ -12,7 +12,7 @@ void Auto1() {
     lift.move_relative(360, 100);
     chassis.MoveToPosition(-2, 2, 45, 1);
     chassis.MoveToPosition(2, -1, 45, 2.5);
-    if (selector::auton.team == "red") {
+    if (selector::auton.team == "red" || selector::auton.team == "skills") {
         while (!isInColour(optical.get_hue(), 0, 35)) {
             toggleMech();
             pros::delay(25);
