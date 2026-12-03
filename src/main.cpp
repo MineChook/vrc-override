@@ -130,7 +130,8 @@ void opcontrol() {
 		}
 
 		if (controller2.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-			if (firstTime) {
+			clamp.extend();
+			/*if (firstTime) {
 				ticks = 5;
 				firstTime = false;
 			}
@@ -149,6 +150,7 @@ void opcontrol() {
 				clamp.set_value(true);
 			}
 			firstTime = true;
+			*/
 		}
 		if (controller2.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
 			clamp.set_value(false);
