@@ -23,33 +23,34 @@ bool isInColour(int current, int min, int max) {
 
 void controllerToggle() {
 	if (controller1.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-		toggles.move(25);
+		toggles.move(50);
 	}
 	else if (controller1.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-		toggles.move(-25);
+		toggles.move(-50);
 	}
 	else {
-		toggles.move(5);
+		toggles.move(0);
 	}
 }
 
-void toggleMech() {
+void toggleMech(bool isAuto) {
+	uint8_t speed = isAuto ? 30 : 40;
 	if (toggleDistance.get_distance() < 50) {
 		double hue = optical.get_hue();
-		if (isInColour(hue, 40, 80)) {
-			toggles.move(25);
+		if (isInColour(hue, 37, 80)) {
+			toggles.move(speed);
 		}
-		else if (isInColour(hue, 0, 35)) {
+		else if (isInColour(hue, 0, 36)) {
 			if (!(selector::auton.team == "red" || selector::auton.team == "skills")) {
-				toggles.move(25);
+				toggles.move(speed);
 			}
 			else {
 				controllerToggle();
 			}
 		}
-		else if (isInColour(hue, 160, 200)) {
+		else if (isInColour(hue, 110, 210)) {
 			if (!(selector::auton.team == "blue")) {
-				toggles.move(25);
+				toggles.move(speed);
 			}
 			else {
 				controllerToggle();
@@ -82,6 +83,7 @@ void initialize() {
 	clawPivot.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	pros::delay(1000);
 	clamp.set_value(true);
+	toggles.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	//clawPivotController.StartLoop();
 }
 

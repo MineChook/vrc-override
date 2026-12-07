@@ -67,7 +67,7 @@ void disabled(void);
 void competition_initialize(void);
 void opcontrol(void);
 bool isInColour(int current, int min, int max);
-void toggleMech();
+void toggleMech(bool isAuto = false);
 
 #ifdef __cplusplus
 }
